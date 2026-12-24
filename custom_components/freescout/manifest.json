@@ -1,0 +1,16 @@
+{
+  "domain": "freescout",
+  "name": "FreeScout",
+  "categories": [
+    "other_ecosystems"
+  ],
+  "codeowners": [
+    "@sergey08"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/sergey08/freescout-integration#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/sergey08/freescout-integration/issues",
+  "version": "0.1.0"
+}

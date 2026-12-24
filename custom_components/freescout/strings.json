@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to FreeScout",
+        "description": "Enter the address of your FreeScout instance and a personal API key (Manage » API & Webhooks in FreeScout). The integration only reads data; it never writes to FreeScout.",
+        "data": {
+          "url": "FreeScout URL",
+          "api_key": "Personal API key"
+        },
+        "data_description": {
+          "url": "For example https://support.example.org",
+          "api_key": "Use a personal API key, not the global administrator key."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to FreeScout. Check the URL and that the API & Webhooks module is installed.",
+      "invalid_auth": "FreeScout rejected the API key.",
+      "invalid_url": "The URL must start with http:// or https://.",
+      "unknown": "Unexpected error talking to the FreeScout API."
+    },
+    "abort": {
+      "already_configured": "This FreeScout instance is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FreeScout options",
+        "description": "Leave the mailbox list empty to watch every mailbox the API key can see.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "mailboxes": "Mailboxes to watch"
+        },
+        "data_description": {
+          "scan_interval": "How often Home Assistant asks FreeScout for new tickets. Shorter means faster voice alerts and more requests.",
+          "mailboxes": "Only selected mailboxes get sensors and new-ticket events."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active": {
+        "name": "Active tickets"
+      },
+      "pending": {
+        "name": "Pending tickets"
+      },
+      "unassigned": {
+        "name": "Unassigned tickets"
+      },
+      "urgent": {
+        "name": "High and urgent tickets"
+      }
+    }
+  }
+}

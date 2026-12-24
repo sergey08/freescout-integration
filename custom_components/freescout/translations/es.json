@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar con FreeScout",
+        "description": "Introduce la dirección de tu instancia de FreeScout y una clave API personal (Manage » API & Webhooks en FreeScout). La integración solo lee datos; nunca escribe en FreeScout.",
+        "data": {
+          "url": "URL de FreeScout",
+          "api_key": "Clave API personal"
+        },
+        "data_description": {
+          "url": "Por ejemplo https://support.example.org",
+          "api_key": "Usa una clave API personal, no la clave global de administrador."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudo conectar con FreeScout. Revisa la URL y que el módulo API & Webhooks esté instalado.",
+      "invalid_auth": "FreeScout ha rechazado la clave API.",
+      "invalid_url": "La URL debe empezar por http:// o https://.",
+      "unknown": "Error inesperado al hablar con la API de FreeScout."
+    },
+    "abort": {
+      "already_configured": "Esta instancia de FreeScout ya está configurada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de FreeScout",
+        "description": "Deja la lista de buzones vacía para vigilar todos los buzones que ve la clave API.",
+        "data": {
+          "scan_interval": "Intervalo de consulta",
+          "mailboxes": "Buzones a vigilar"
+        },
+        "data_description": {
+          "scan_interval": "Cada cuánto pregunta Home Assistant a FreeScout por tickets nuevos. Más corto significa avisos de voz más rápidos y más peticiones.",
+          "mailboxes": "Solo los buzones seleccionados tienen sensores y eventos de ticket nuevo."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "active": {
+        "name": "Tickets activos"
+      },
+      "pending": {
+        "name": "Tickets pendientes"
+      },
+      "unassigned": {
+        "name": "Tickets sin asignar"
+      },
+      "urgent": {
+        "name": "Tickets altos y urgentes"
+      }
+    }
+  }
+}
