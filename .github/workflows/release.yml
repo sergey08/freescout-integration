@@ -1,0 +1,83 @@
+name: Release asset
+
+# The Marketplace shows real version numbers only when it installs from
+# a release ZIP asset (zip_release in hacs.json). Build and attach
+# freescout.zip whenever a release is published; the ZIP root is the
+# integration itself (contents of custom_components/freescout).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to attach the ZIP to
+        required: true
+        
+permissions:
+  contents: write
+  
+jobs:
+  zip:
+    name: Build and attach freescout.zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Resolve tag
+        env:
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${EVENT_TAG:-$INPUT_TAG}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]; then
+            echo "Invalid tag: $tag" >&2; exit 1
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "VERSION=${tag#v}" >> "$GITHUB_ENV"
+          
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+          
+      - name: Build and verify freescout.zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output="$RUNNER_TEMP/freescout.zip" \
+            HEAD:custom_components/freescout
+          python3 - <<'PY'
+          import json, os, zipfile
+          from pathlib import Path
+          config = json.loads(Path("hacs.json").read_text(encoding="utf-8"))
+          assert config["zip_release"] is True
+          assert config["filename"] == "freescout.zip"
+          with zipfile.ZipFile(Path(os.environ["RUNNER_TEMP"]) / "freescout.zip") as archive:
+              assert archive.testzip() is None
+              names = set(archive.namelist())
+              assert {"manifest.json", "__init__.py", "const.py"} <= names, names
+              assert not any(name.startswith("custom_components/") for name in names)
+              manifest = json.loads(archive.read("manifest.json"))
+              assert manifest["domain"] == "freescout"
+              assert manifest["version"] == os.environ["VERSION"], manifest["version"]
+          print(f"freescout.zip verified for {os.environ['VERSION']}")
+          PY
+          
+      - name: Attach ZIP to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json assets --jq '.assets[].name' \
+              | grep -Fx "freescout.zip" >/dev/null; then
+            echo "freescout.zip already attached to $TAG; not replacing it."
+          else
+            gh release upload "$TAG" "$RUNNER_TEMP/freescout.zip"
+            gh release view "$TAG" --json assets --jq '.assets[].name' \
+              | grep -Fx "freescout.zip" >/dev/null
+            echo "Attached freescout.zip to $TAG"
+          fi
