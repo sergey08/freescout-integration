@@ -157,7 +157,10 @@ customer name, so it is safe to hear in public.
   fire events (the counters still reflect reality).
 - Customer replies to existing tickets do not fire events yet; only new
   tickets do.
-- Not yet validated against a real FreeScout instance.
+- Not yet validated against a real FreeScout instance; it is validated
+  end to end against a mock of the documented API. See
+  [docs/VALIDATION.md](docs/VALIDATION.md) for what that proves, what
+  it does not, and the real-instance checklist.
 
 ## License
 
@@ -332,7 +335,10 @@ ni nombre del cliente, así que es seguro oírlo en público.
   todos los eventos (los contadores sí reflejan la realidad).
 - Las respuestas de clientes a tickets existentes aún no disparan eventos;
   solo los tickets nuevos.
-- Aún sin validar contra una instancia real de FreeScout.
+- Aún sin validar contra una instancia real de FreeScout; está validada
+  de extremo a extremo contra un simulador de la API documentada. Ver
+  [docs/VALIDATION.md](docs/VALIDATION.md) para qué prueba eso, qué no,
+  y el checklist con instancia real.
 
 ## Licencia
 
