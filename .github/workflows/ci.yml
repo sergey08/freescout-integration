@@ -33,25 +33,25 @@ jobs:
       - name: Run offline tests
         run: python -m pytest tests -q
 
-    hassfest:
-      name: Hassfest
-      runs-on: ubuntu-latest
-      timeout-minutes: 10
-      steps:
-        - uses: actions/checkout@v4
-        - uses: home-assistant/actions/hassfest@master
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
 
-    hacs:
-      name: Marketplace validation
-      runs-on: ubuntu-latest
-      timeout-minutes: 10
-      steps:
-        - uses: actions/checkout@v4
-        - uses: hacs/action@main
-          with:
-            category: integration
-            comment: false
-            # No release or brand assets yet; drop these ignores once the
-            # first release is published and the integration is submitted
-            # to the default catalog.
-            ignore: brands releases topics
+  hacs:
+    name: Marketplace validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+          comment: false
+          # No release or brand assets yet; drop these ignores once the
+          # first release is published and the integration is submitted
+          # to the default catalog.
+          ignore: brands releases topics
