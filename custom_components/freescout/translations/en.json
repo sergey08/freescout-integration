@@ -9,7 +9,7 @@
           "api_key": "Personal API key"
         },
         "data_description": {
-          "url": "For example https://support.example.org",
+          "url": "For example {example_url}",
           "api_key": "Use a personal API key, not the global administrator key."
         }
       }
@@ -17,7 +17,7 @@
     "error": {
       "cannot_connect": "Could not connect to FreeScout. Check the URL and that the API & Webhooks module is installed.",
       "invalid_auth": "FreeScout rejected the API key.",
-      "invalid_url": "The URL must start with http:// or https://.",
+      "invalid_url": "The URL is not valid. Enter the complete web address of your FreeScout instance.",
       "unknown": "Unexpected error talking to the FreeScout API."
     },
     "abort": {
